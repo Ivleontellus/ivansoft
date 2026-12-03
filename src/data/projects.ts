@@ -101,16 +101,16 @@ export const projects: Project[] = [
     id: "01",
     slug: "soldra",
     name: "Soldra",
-    tagline: "Hvor blir det best vær?",
+    tagline: "Finn det beste været.",
     description:
-      "De fleste værtjenester forteller deg hvordan været blir der du skal. Soldra hjelper deg med å finne ut hvor du bør dra.",
+      "Værmeldingene er sjelden enige. Soldra sjekker flere værtjenester for stedet du søker på, og viser deg det beste været blant de mest sannsynlige – helt ekte værmeldinger.",
     longDescription: [
-      "De fleste værtjenester forteller deg hvordan været blir der du skal. Soldra hjelper deg med å finne ut hvor du bør dra.",
-      "Tjenesten sammenligner værmeldinger for ulike steder og hjelper brukeren med å finne områdene med de beste værutsiktene.",
-      "Utviklet med tanke på telturer, helgeturer, spontane utflukter og alle som gjerne vil følge sola.",
+      "Værmeldingene er sjelden enige. Én tjeneste lover regn, en annen sol – for det samme stedet og den samme dagen.",
+      "Soldra henter værmeldingene fra flere værtjenester for stedet du søker på, sammenligner dem og viser deg det beste været blant de mest sannsynlige. Alt er ekte meteorologi; ingenting er pyntet på eller funnet opp.",
+      "Laget for alle som planlegger tur, helg eller utflukt – og som heller vil se det lyse i værmeldingen.",
     ],
     problem:
-      "Vanlige værapper svarer på «hvordan blir været her?». Soldra snur spørsmålet og svarer på «hvor blir det best?».",
+      "Ulike værapper gir ulike svar for samme sted. I stedet for å sjekke dem én etter én, samler Soldra dem og viser deg det beste været.",
     category: "Vær og friluftsliv",
     groups: ["web"],
     status: "launched",
@@ -118,8 +118,8 @@ export const projects: Project[] = [
     website: "https://soldra.no",
     technologies: ["Next.js", "TypeScript"],
     features: [
-      "Sammenligner værmeldinger for ulike steder",
-      "Henter værdata fra flere værtjenester",
+      "Henter værmeldinger fra flere værtjenester",
+      "Sammenligner meldingene og viser det beste av de mest sannsynlige",
       "Søk med autoutfylling der norske steder prioriteres",
       "Timevisning for et helt døgn, med vind per time",
       "Badetemperatur i sjø og fjord for steder ved kysten",

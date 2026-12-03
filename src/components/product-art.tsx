@@ -61,8 +61,16 @@ const soldraLand = blobPath(150, 170, 120, 3, 0.26, 1.25);
 const soldraTopo = contourSet(150, 172, 95, 5, 8, 1.25);
 
 function SoldraArt() {
+  // Flere værtjenester for samme sted – Soldra løfter fram det beste været.
+  const sources: { kind: "sun" | "partly" | "cloud" | "rain"; w: number; best?: boolean }[] = [
+    { kind: "rain", w: 0.42 },
+    { kind: "cloud", w: 0.55 },
+    { kind: "sun", w: 0.92, best: true },
+    { kind: "partly", w: 0.74 },
+    { kind: "cloud", w: 0.5 },
+  ];
   return (
-    <Frame bg="#0c1624" label="Illustrasjon av Soldra: kart med værsymboler og en rangering av steder">
+    <Frame bg="#0c1624" label="Illustrasjon av Soldra: værmeldinger fra flere værtjenester for ett sted, der det beste været er uthevet">
       <GridLines color="#7fb2e5" opacity={0.05} />
       <path d={soldraLand} fill="#11243a" stroke="#244466" strokeWidth="1.2" />
       <g fill="none" stroke="#2a4a6c" strokeWidth="1" opacity="0.8">
@@ -70,42 +78,52 @@ function SoldraArt() {
           <path key={i} d={d} />
         ))}
       </g>
-      <Cloud x={88} y={122} />
-      <Cloud x={232} y={96} s={0.8} color="#7f93a8" />
+      <Cloud x={92} y={124} color="#5d7086" />
+      <Cloud x={236} y={104} s={0.8} color="#4a5b6e" />
+      {/* Stedet du søker på */}
       <g>
-        <circle cx="170" cy="200" r="30" fill="#F5B83D" opacity="0.12" />
-        <circle cx="170" cy="200" r="20" fill="none" stroke="#F5B83D" strokeOpacity="0.5" />
+        <circle cx="170" cy="200" r="34" fill="#F5B83D" opacity="0.12" />
+        <circle cx="170" cy="200" r="22" fill="none" stroke="#F5B83D" strokeOpacity="0.5" />
         <Sun x={170} y={200} />
       </g>
-      <g transform="translate(118 222)">
-        <Sun x={0} y={0} r={5} color="#f0c773" />
-        <Cloud x={8} y={6} s={0.55} />
-      </g>
-      <path d="M240 156c8 4 14 2 18-4" stroke="#4aa3ff" strokeWidth="1.5" fill="none" strokeLinecap="round" />
-      <Cloud x={250} y={146} s={0.7} color="#6c7f93" />
-      <path d="M244 160l-3 7M252 160l-3 7M260 160l-3 7" stroke="#4aa3ff" strokeWidth="1.5" strokeLinecap="round" />
-      <g transform="translate(192 176)">
+      <g transform="translate(192 168)">
         <rect x="0" y="-12" width="66" height="20" rx="10" fill="#F5B83D" />
         <Txt x={33} y={2} fill="#1b1305" anchor="middle" size={9} weight={600}>
           BEST VÆR
         </Txt>
       </g>
-      {/* Rangering */}
+      {/* Linjer fra tjenestene til stedet */}
+      <g stroke="#2f5070" strokeWidth="1" strokeDasharray="3 4" fill="none">
+        {sources.map((src, i) => (
+          <path key={i} d={`M318 ${88 + i * 34}C280 ${88 + i * 34} 240 200 196 200`} stroke={src.best ? "#F5B83D" : undefined} strokeOpacity={src.best ? 0.7 : 1} />
+        ))}
+      </g>
+      {/* Værtjenester */}
       <g transform="translate(318 46)">
         <rect width="136" height="208" rx="12" fill="#0f1d2f" stroke="#1f3551" />
         <Txt x={14} y={24} fill="#7fa1c3">
-          RANGERING
+          VÆRTJENESTER
         </Txt>
-        {[
-          [1, 1, "#F5B83D"],
-          [0.78, 0.72, "#d9b76a"],
-          [0.62, 0.55, "#7f93a8"],
-          [0.44, 0.4, "#5d7086"],
-          [0.3, 0.28, "#4a5b6e"],
-        ].map(([w, o, c], i) => (
-          <g key={i} transform={`translate(14 ${44 + i * 32})`}>
-            <circle cx="6" cy="6" r="6" fill={c as string} opacity={o as number} />
-            <rect x="18" y="1" width={(w as number) * 90} height="10" rx="5" fill={c as string} opacity={o as number} />
+        {sources.map((src, i) => (
+          <g key={i} transform={`translate(14 ${42 + i * 34})`}>
+            {src.best ? <rect x="-6" y="-10" width="120" height="28" rx="8" fill="#F5B83D" opacity="0.12" stroke="#F5B83D" strokeOpacity="0.5" /> : null}
+            <g transform="translate(8 4)">
+              {src.kind === "sun" ? <Sun x={0} y={0} r={4} /> : null}
+              {src.kind === "partly" ? (
+                <>
+                  <Sun x={-2} y={-2} r={3.5} color="#f0c773" />
+                  <Cloud x={4} y={3} s={0.4} />
+                </>
+              ) : null}
+              {src.kind === "cloud" ? <Cloud x={2} y={1} s={0.5} color="#7f93a8" /> : null}
+              {src.kind === "rain" ? (
+                <>
+                  <Cloud x={2} y={-1} s={0.5} color="#6c7f93" />
+                  <path d="M-2 6l-2 4M3 6l-2 4" stroke="#4aa3ff" strokeWidth="1.3" strokeLinecap="round" />
+                </>
+              ) : null}
+            </g>
+            <rect x="24" y="0" width={src.w * 80} height="8" rx="4" fill={src.best ? "#F5B83D" : "#4a5b6e"} />
           </g>
         ))}
       </g>
