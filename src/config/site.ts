@@ -58,12 +58,14 @@ export const siteConfig = {
   },
 
   /**
-   * Kontaktinformasjon. Ingenting er fylt inn ennå – legg inn ekte kanaler
-   * når de er klare, så dukker de opp på kontaktsiden og i bunnteksten.
+   * Kontaktinformasjon. Felt som er fylt inn vises på kontaktsiden og i
+   * bunnteksten; tomme felt skjules.
    */
   contact: {
     /** E-postadresse, f.eks. "post@ivansoft.no". */
-    email: undefined as string | undefined,
+    email: "ivan.syversen@gmail.com" as string | undefined,
+    /** Telefon i internasjonalt format uten mellomrom, f.eks. "+4712345678". */
+    phone: "+4793272431" as string | undefined,
     /** GitHub-profil, f.eks. "https://github.com/brukernavn". */
     github: undefined as string | undefined,
     /** Andre kanaler (LinkedIn, Mastodon, Discord osv.). */
@@ -76,9 +78,16 @@ export type SiteConfig = typeof siteConfig;
 /** Alle kontaktkanaler som faktisk er fylt inn. */
 export function getContactChannels(): ContactChannel[] {
   const channels: ContactChannel[] = [];
-  const { email, github, other } = siteConfig.contact;
+  const { email, phone, github, other } = siteConfig.contact;
   if (email) channels.push({ label: "E-post", href: `mailto:${email}`, note: email });
+  if (phone) channels.push({ label: "Telefon", href: `tel:${phone}`, note: formatPhone(phone) });
   if (github) channels.push({ label: "GitHub", href: github, note: github.replace(/^https?:\/\//, "") });
   channels.push(...other);
   return channels;
+}
+
+/** Viser norske nummer som «932 72 431». */
+export function formatPhone(phone: string): string {
+  const d = phone.replace(/^\+47/, "").replace(/\D/g, "");
+  return d.length === 8 ? `${d.slice(0, 3)} ${d.slice(3, 5)} ${d.slice(5)}` : phone;
 }

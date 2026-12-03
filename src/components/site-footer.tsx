@@ -40,11 +40,11 @@ export function SiteFooter() {
         </FooterCol>
 
         {channels.length > 0 ? (
-          <FooterCol title="Følg">
+          <FooterCol title="Kontakt">
             {channels.map((c) => (
               <li key={c.href}>
                 <a href={c.href} className="text-sm text-muted hover:text-fg" rel="me noopener">
-                  {c.label}
+                  {c.note ?? c.label}
                 </a>
               </li>
             ))}

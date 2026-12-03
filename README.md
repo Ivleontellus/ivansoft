@@ -159,7 +159,7 @@ Komprimer gjerne bildene selv (f.eks. til WebP), siden en statisk side ikke opti
 
 ## Endre farger og merkevarenavn
 
-- **Navn, slagord, beskrivelse, sted, kontaktinfo og sosiale medier:** `src/config/site.ts`.
+- **Navn, slagord, beskrivelse, sted, kontaktinfo (e-post, telefon, GitHub) og sosiale medier:** `src/config/site.ts`.
   Kontaktkanaler (e-post, GitHub, andre) står tomme til du fyller dem inn. Da dukker de opp på kontaktsiden og i bunnteksten.
   Med e-post fylt inn får kontaktsiden også et skjema som åpner brukerens e-postprogram.
 - **Farger:** `src/app/globals.css`, øverst. `--accent` er Ivansoft-turkis. Det er egne sett for mørkt (`[data-theme="dark"]`)
