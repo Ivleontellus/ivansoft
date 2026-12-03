@@ -40,7 +40,7 @@ Publiseringen skjer automatisk med GitHub Actions (`.github/workflows/deploy.yml
    ```powershell
    cd site
    git remote add origin https://github.com/<brukernavn>/ivansoft.git
-   git push -u origin master
+   git push -u origin main
    ```
 2. I repoet på GitHub: **Settings → Pages → Build and deployment → Source: «GitHub Actions»**.
 3. Gå til fanen **Actions** og kjør «Publiser til GitHub Pages» (eller push en endring).
