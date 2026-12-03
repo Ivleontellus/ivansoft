@@ -1,0 +1,59 @@
+# Bygger nettstedet og publiserer det på GitHub Pages ved hver push.
+# Engangsoppsett i repoet: Settings → Pages → Source: «GitHub Actions».
+name: Publiser til GitHub Pages
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Finn adressen til siden
+        id: pages
+        uses: actions/configure-pages@v5
+
+      - run: npm ci
+      - run: npm run lint
+
+      - name: Bygg statiske filer
+        run: npm run build
+        env:
+          # Hentes automatisk fra GitHub Pages: med eget domene blir adressen
+          # f.eks. https://ivansoft.no og undermappen tom; ellers
+          # https://<bruker>.github.io/<repo> med undermappen /<repo>.
+          NEXT_PUBLIC_SITE_URL: ${{ steps.pages.outputs.base_url }}
+          NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: out
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publiser
+        id: deployment
+        uses: actions/deploy-pages@v4
